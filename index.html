@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Milo ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #eadcff, #fff0f5);
+    color: #754765;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    opacity: 0.6;
+    animation: floatUp 8s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.7; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 470px;
+    padding: 30px 24px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.88);
+    box-shadow: 0 12px 40px rgba(180, 105, 160, 0.18);
+    text-align: center;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page {
+    display: none;
+    animation: appear 0.6s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    color: #c16a9e;
+    margin-bottom: 16px;
+    font-size: 27px;
+}
+
+h2 {
+    color: #bd6c9d;
+    margin: 15px 0;
+    font-size: 22px;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.emoji {
+    font-size: 65px;
+    margin: 20px 0;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #e99ac5, #c99be8);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.25s;
+    box-shadow: 0 5px 15px rgba(190, 110, 165, 0.2);
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.envelope {
+    font-size: 90px;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.reasons {
+    text-align: left;
+    margin: 20px 0;
+}
+
+.reason {
+    background: #fff0f7;
+    border-radius: 15px;
+    padding: 13px;
+    margin: 10px 0;
+    animation: appear 0.5s ease;
+}
+
+.question-box {
+    background: #fff0f7;
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 20px;
+}
+
+.answer {
+    display: none;
+    margin-top: 18px;
+    background: #f9e9ff;
+    padding: 18px;
+    border-radius: 15px;
+    animation: appear 0.5s ease;
+}
+
+.letter {
+    background: #fff6fa;
+    border: 1px solid #f3d4e7;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: left;
+    line-height: 1.9;
+    white-space: pre-line;
+    margin-top: 20px;
+}
+
+.voice-card {
+    background: linear-gradient(135deg, #fff0f7, #f5eaff);
+    border: 1px solid #f1d4e9;
+    border-radius: 20px;
+    padding: 22px 16px;
+    margin-top: 22px;
+}
+
+.voice-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+audio {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.footer {
+    margin-top: 22px;
+    font-size: 13px;
+    color: #bd8aaa;
+}
+
+@media (max-width: 400px) {
+    .container {
+        padding: 25px 18px;
+    }
+
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    p { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAGE 1 -->
+    <section class="page active" id="page1">
+        <h1>A Little Surprise for You ♡</h1>
+
+        <p>
+            Hi, baby! I made something special for you.
+            I hope this little surprise makes you smile.
+        </p>
+
+        <div class="envelope">💌</div>
+
+        <h2>A Letter for You</h2>
+
+        <p>
+            Ready to open your little gift?
+        </p>
+
+        <button onclick="nextPage(2)">Open The Gift ♡</button>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="page2">
+        <h1>Things I Adore About You ♡</h1>
+
+        <p>
+            Just a few reminders of why you're so special to me.
+        </p>
+
+        <div class="reasons">
+            <div class="reason">💗 Talking to you is always my favorite part of the day.</div>
+            <div class="reason">🌷 You make me happy in ways you probably don't even realize.</div>
+            <div class="reason">🧸 I love how you can be cute and silly at the same time.</div>
+            <div class="reason">💕 Even on your bad days, you're still someone I adore.</div>
+            <div class="reason">✨ I wouldn't trade what we have for anything.</div>
+        </div>
+
+        <p>
+            And honestly, I could write a hundred more reasons.
+        </p>
+
+        <button onclick="nextPage(3)">Continue ♡</button>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page" id="page3">
+        <h1>One Little Question ♡</h1>
+
+        <div class="emoji">🥺💗</div>
+
+        <div class="question-box">
+            <h2>Do you know how much I love you?</h2>
+
+            <button onclick="showAnswer()">Show Me the Answer</button>
+
+            <div class="answer" id="answer">
+    <h2>A Whole Lot! ♡</h2>
+    <p>
+        Probably more than I say out loud. I'm just really
+        happy to have you in my life, and I hope you know that.
+    </p>
+    <p>That's pretty much it. I love you! 💗</p>
+</div>
+        </div>
+
+        <button onclick="nextPage(4)">One Last Surprise ♡</button>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="page" id="page4">
+        <h1>Flowers For My Baby ♡</h1>
+
+        <div class="emoji">💐</div>
+
+        <div class="letter">
+Hi, baby. ❤️
+
+I just want you to know how happy I am to have you. Thank you for making my days brighter dahil nandyan ka. You make even the simplest days feel special, and I'm always thankful na ikaw yung kasama ko sa journey na 'to.
+Sana you never forget how much you mean to me, baby. Please take care of yourself, okay? I wish I could make things easier for you, but whenever life gets hard, I hope you know na you have me by your side. I'll always be here to love you, understand you, and remind you how precious you are to me. ♡
+Please take care of yourself, okay? Always remember na proud ako sa'yo, I believe in you, and I'll always be here cheering for you.
+I love you sooomuchiee, love. 
+
+Always you, Decent girl. ♡
+        </div>
+
+        <!-- VOICE MESSAGE PLAYER -->
+        <div class="voice-card">
+            <div class="voice-icon">🎙️</div>
+
+            <h2>A Little Message for You</h2>
+
+            <p>
+                I recorded something just for you, baby.
+                I hope my voice makes you smile. 💗
+                Yes, just a voice recording not a song cover 😏
+            </p>
+
+            <audio controls preload="metadata">
+                <source src="my-voice.mp3" type="audio/mpeg">
+                Your browser does not support audio playback.
+            </audio>
+
+            <p>
+                Whenever you miss me, just press play.
+                Imagine I'm right there beside you. ♡
+            </p>
+        </div>
+
+        <h2 style="margin-top:25px;">I Love You, love! 💗</h2>
+
+        <p>
+            No matter how far apart we are, just like BDO,
+            my heart will always find its way. 
+        </p>
+
+        <div class="footer">
+            Made by me, just for you. ♡
+        </div>
+    </section>
+
+</div>
+
+<script>
+function nextPage(pageNumber) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById('page' + pageNumber).classList.add('active');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+function showAnswer() {
+    document.getElementById('answer').style.display = 'block';
+}
+
+function createFloating() {
+    const symbols = ['💗', '💕', '♡', '🌸', '✨'];
+
+    setInterval(() => {
+        const heart = document.createElement('div');
+
+        heart.className = 'heart';
+        heart.textContent = symbols[
+            Math.floor(Math.random() * symbols.length)
+        ];
+
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+        heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 10000);
+    }, 700);
+}
+
+createFloating();
+</script>
+
+</body>
+</html>
